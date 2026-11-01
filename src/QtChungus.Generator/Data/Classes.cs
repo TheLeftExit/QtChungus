@@ -62,7 +62,7 @@ public static partial class QTypes
     ]);
 
     public static QObjectType QBoxLayout = new(QLayout, x => [
-        x.Constructor(QBoxLayoutDirection["direction"]),
+        //x.Constructor(QBoxLayoutDirection["direction"]),
         x.Method(null, "addWidget", QWidget["widget"], Int["stretch"], QtAlignment["alignment"]),
         x.Method(null, "addLayout", QLayout["layout"], Int["stretch"]),
         x.Method(null, "addStretch", Int["stretch"])
@@ -98,7 +98,7 @@ public static partial class QTypes
         x.Method(VoidStar, "managedHandle")
     ], csName: "QcAbstractItemModel_Unmanaged");
 
-    public static QObjectType QcSignalRouter = new(QObject,x => [
+    public static QObjectType QcSignalRouter = new(QObject, x => [
         x.Constructor(QcSignalRouter_RouteDelegate["route"]),
         x.Method(null, "connectSignalCore", QObjectStar["target"], CharStar["signalName"]),
         x.Method(null, "connectEventsCore", QObjectStar["target"])

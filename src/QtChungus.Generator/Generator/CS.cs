@@ -129,67 +129,90 @@ namespace {{type.Namespace}};
 
         writer.WriteLine(
 $$"""
-{{type.AccessModifier}} unsafe readonly struct {{type.CsName}}
+{{type.AccessModifier}} unsafe readonly partial struct {{type.CsName}}
 #region Inheritance
 {{oldFileInfo?.InheritanceRegion}}
 #endregion
 {
-    public QObjectStar Handle { get; init => field = this.ValidateHandle(value); }
+#nullable disable
+    public QObjectStar Handle { get; init => field = SetHandle<{{type.CsName}}>(field, value); }
     static string IQObject.ClassName => "{{type.CppName}}";
-
 """
         );
-
-        foreach(var baseType in type.TypeHierarchy.Skip(1))
+        if(!type.Methods.Any(x => x.Name == "@new"))
         {
             writer.WriteLine(
 $$"""
-    public static implicit operator {{baseType.CsName}}({{type.CsName}} source) => {{baseType.CsName}}.FromHandle(source.Handle);
-    public static explicit operator {{type.CsName}}({{baseType.CsName}} source) => {{type.CsName}}.FromHandle(source.Handle);
-
+    public {{type.CsName}}() => ThrowAbstract();
 """
             );
         }
-
-        writer.WriteLine(
-"""
-#nullable disable
-"""
-        );
-        var methods = type.TypeHierarchy
-            .SelectMany(x => x.Methods)
-            .Where(x => x.Owner == type || x.Name != "@new") // Exclude base type constructors
-            .OrderBy(x => x.Id)
-            .ToArray();
-
-        foreach (var method in methods)
+        else
         {
-            var returnType = method.ReturnType?.CsName ?? "void";
-            var signatureParameters = string.Join(", ", method.Parameters.Select(x => $"{x.Type.CsName} {x.Name}"));
-            var stackallocParameters = string.Join(", ", method.Parameters.Select((x, i) => x.Type.MarshalToCsVariant(x.Name)));
-            var accessModifier = method.Name == "@new" ? "private static" : "private";
-            var thisParameter = method.Name == "@new" ? "default" : "this.Handle";
             writer.WriteLine(
+$$"""
+    public partial {{type.CsName}}();
+"""
+            );
+        }
+        
+
+        foreach(var baseType in type.TypeHierarchy)
+        {
+            if(baseType != type)
+            {
+                writer.WriteLine(
+$$"""
+
+    // Inherited from {{baseType.CsName}}
+    public static implicit operator {{baseType.CsName}}({{type.CsName}} source) => {{baseType.CsName}}.FromHandle(source.Handle);
+    public static explicit operator {{type.CsName}}({{baseType.CsName}} source) => {{type.CsName}}.FromHandle(source.Handle);
+"""
+                );
+            }
+            else
+            {
+                writer.WriteLine(
+"""
+    // Declared members
+"""
+                );
+            }
+
+            var methods = baseType.Methods
+                .Where(x => baseType == type || x.Name != "@new")
+                .OrderBy(x => x.Id)
+                .ToArray();
+            
+            foreach (var method in methods)
+            {
+                var returnType = method.ReturnType?.CsName ?? "void";
+                var signatureParameters = string.Join(", ", method.Parameters.Select(x => $"{x.Type.CsName} {x.Name}"));
+                var stackallocParameters = string.Join(", ", method.Parameters.Select((x, i) => x.Type.MarshalToCsVariant(x.Name)));
+                var accessModifier = method.Name == "@new" ? "private static" : "private";
+                var thisParameter = method.Name == "@new" ? "default(QObjectStar)" : "Handle";
+                writer.WriteLine(
 $$"""
     {{accessModifier}} {{returnType}} {{method.Name}}({{signatureParameters}})
     {
         CVariant* parameters = stackalloc CVariant[] { {{stackallocParameters}} };
-        QObjectStar.QcInvoke({{QMethod.IndexOf(method)}}, {{thisParameter}}, out var result, parameters);
+        {{thisParameter}}.Invoke({{QMethod.IndexOf(method)}}, out var result, parameters);
 """
-            );
-            if (method.ReturnType is not null)
-            {
-                writer.WriteLine(
+                );
+                if (method.ReturnType is not null)
+                {
+                    writer.WriteLine(
 $$"""
         return {{method.ReturnType.MarshalFromCsVariant("result")}};
 """
-                );
-            }
-            writer.WriteLine(
+                    );
+                }
+                writer.WriteLine(
 """
     }
 """
-            );
+                );
+            }
         }
         writer.WriteLine(
 """

@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.IO.Pipelines;
 using QtChungus;
 using QtChungus.Internal;
 
@@ -26,7 +27,7 @@ qApp.Run(async () =>
 
     var treeView = rootLayout.AddWidget<QTreeView>();
 
-    var view = new SignalManager<QMainWindow, MyViewModel>(mainWindow);
+    var view = new AdHocView<MyViewModel>(mainWindow);
     view.SetBinding(button, x => x.Text, x => x.ButtonText);
     view.SetBinding(textEdit, x => x.Text, x => x.ButtonText);
     view.SetCommand(button, x => x.OnClicked, x => x.Fire);

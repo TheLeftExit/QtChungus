@@ -1,11 +1,34 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Text;
 
 namespace QtChungus.Internal;
 
+public readonly ref struct ByteStar
+{
+    public ReadOnlySpan<byte> Value { get; }
+
+    public ByteStar(ReadOnlySpan<byte> value) => Value = value;
+    public ByteStar(byte* pointer) => Value = MemoryMarshal.CreateReadOnlySpanFromNullTerminated(pointer);
+
+    public static bool operator ==(ByteStar left, ByteStar right) => left.Value.SequenceEqual(right.Value);
+    public static bool operator !=(ByteStar left, ByteStar right) => !left.Value.SequenceEqual(right.Value);
+
+    public static implicit operator ByteStar(ReadOnlySpan<byte> source) => new(source);
+
+    // Implemented to satisfy compiler diagnostics, throws similarly to ReadOnlySpan's implementation of the same methods.
+    public override bool Equals([NotNullWhen(true)] object? obj) => throw new NotSupportedException();
+    public override int GetHashCode() => throw new NotSupportedException();
+}
+
 public interface ISignalReceiver
 {
-    void ProcessSignal(QObjectStar sender, ReadOnlySpan<char> signalName);
+    void ProcessSignal(QObjectStar sender, ByteStar signalName);
+}
+
+public class AdHocSignalReceiver(Action<QObjectStar, ByteStar> processSignal) : ISignalReceiver
+{
+    public void ProcessSignal(QObjectStar sender, ByteStar signalName) => processSignal(sender, signalName);
 }
 
 public unsafe static partial class QcSignalRouter
@@ -17,21 +40,23 @@ public unsafe static partial class QcSignalRouter
     [UnmanagedCallersOnly]
     private static void RouteSignalCore(QObjectStar sender, byte* signalName)
     {
-        var signalNameUtf8 = MemoryMarshal.CreateReadOnlySpanFromNullTerminated(signalName);
+        var signalNameUtf8 = new ByteStar(signalName);
+        var parentSignalReceiverFound = false;
         for (var nextSender = sender; nextSender.Handle != 0; nextSender = nextSender.Parent)
         {
             if (_subscribers.TryGetValue(nextSender, out var subscribers))
             {
-                Span<char> signalNameUtf16 = stackalloc char[Encoding.UTF8.GetCharCount(signalNameUtf8)];
-                Encoding.UTF8.GetChars(signalNameUtf8, signalNameUtf16);
+                parentSignalReceiverFound = true;
                 foreach (var subscriber in subscribers)
                 {
-                    subscriber.ProcessSignal(sender, signalNameUtf16);
+                    subscriber.ProcessSignal(sender, signalNameUtf8);
                 }
-                return;
             }
         }
-        throw new InvalidOperationException("We received a signal from a QObject without an ISignalReceiver parent!");
+        if (!parentSignalReceiverFound)
+        {
+            throw new InvalidOperationException("We received a signal from a QObject without an ISignalReceiver parent!");
+        }
     }
 
     private static Dictionary<QObjectStar, List<ISignalReceiver>> _subscribers = new();
@@ -44,6 +69,11 @@ public unsafe static partial class QcSignalRouter
         subscribers.Add(signalReceiver);
         return new Subscription(target, signalReceiver);
     }
+    public static IDisposable Subscribe(QObjectStar target, Action<QObjectStar, ByteStar> signalReceiver)
+    {
+        return Subscribe(target, new AdHocSignalReceiver(signalReceiver));
+    }
+
     private class Subscription : IDisposable
     {
         private QObjectStar _target;
