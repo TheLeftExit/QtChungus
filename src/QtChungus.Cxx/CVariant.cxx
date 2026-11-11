@@ -3,8 +3,6 @@
 #include <QApplication>
 #include <QMetaType>
 
-#include "CModelIndex.cxx"
-
 #ifndef CVARIANT_H
 #define CVARIANT_H
 

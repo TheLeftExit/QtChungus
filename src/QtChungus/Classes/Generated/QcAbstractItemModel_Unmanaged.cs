@@ -9,7 +9,7 @@ using static QtChungus.Internal.QObjectHelpers;
 
 namespace QtChungus.Internal;
 
-internal unsafe readonly partial struct QcAbstractItemModel_Unmanaged
+public unsafe readonly partial struct QcAbstractItemModel_Unmanaged
 #region Inheritance
     : IQObject
 #endregion
@@ -25,7 +25,7 @@ internal unsafe readonly partial struct QcAbstractItemModel_Unmanaged
         default(QObjectStar).Invoke(12, out var result, parameters);
         return result.Get<QObjectStar>();
     }
-    private void emitDataChanged(CModelIndex topLeft, CModelIndex buttomRight)
+    private void dataChanged(CModelIndex topLeft, CModelIndex buttomRight)
     {
         CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(topLeft), CVariant.FromCustomType(buttomRight) };
         Handle.Invoke(13, out var result, parameters);
@@ -53,7 +53,7 @@ internal unsafe readonly partial struct QcAbstractItemModel_Unmanaged
         Handle = @new((nint)GCHandle.Alloc(managedHandle), (nint)vmt);
     }
     public QcAbstractItemModel ManagedModel => (QcAbstractItemModel)((GCHandle)managedHandle()).Target!;
-    public void EmitDataChanged(CModelIndex topLeft, CModelIndex bottomRight) => emitDataChanged(topLeft, bottomRight);
+    public void EmitDataChanged(CModelIndex topLeft, CModelIndex bottomRight) => dataChanged(topLeft, bottomRight);
     public void Dispose()
     {
         ((GCHandle)managedHandle()).Free();

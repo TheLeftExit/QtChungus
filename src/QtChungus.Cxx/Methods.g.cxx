@@ -65,7 +65,7 @@ extern "C" void QcInvoke(int methodId, QObject *target, CVariant *returnValue, C
         *returnValue = new QcAbstractItemModel(static_cast<void*>(parameters[0]), static_cast<void*>(parameters[1]));
         return;
     case 13:
-        dynamic_cast<QcAbstractItemModel *>(target)->emitDataChanged(parameters[0].ToCustomType<CModelIndex>(), parameters[1].ToCustomType<CModelIndex>());
+        dynamic_cast<QcAbstractItemModel *>(target)->dataChanged(parameters[0].ToCustomType<CModelIndex>(), parameters[1].ToCustomType<CModelIndex>());
         return;
     case 14:
         *returnValue = dynamic_cast<QcAbstractItemModel *>(target)->managedHandle();

@@ -1,11 +1,12 @@
 using System.ComponentModel;
 using System.Reflection.Metadata;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace QtChungus.Internal;
 
 public readonly partial record struct QObjectStar(nint Handle)
 {
-    internal const string libraryName = "libQtGlue";
+    private const string libraryName = "libQtGlue";
 
     public QObjectStar() : this(0)
     {
@@ -33,6 +34,10 @@ public readonly partial record struct QObjectStar(nint Handle)
     [LibraryImport(libraryName)]
     private static partial QObjectStar QcParent(QObjectStar target);
     internal QObjectStar Parent => IsNull() ? Null : QcParent(this);
+
+    [LibraryImport(libraryName)]
+    private static partial byte* QcClassName(QObjectStar target);
+    internal unsafe string ClassName => Utf8StringMarshaller.ConvertToManaged(QcClassName(this))!;
 
     [LibraryImport(libraryName)]
     [return: MarshalAs(UnmanagedType.U1)]

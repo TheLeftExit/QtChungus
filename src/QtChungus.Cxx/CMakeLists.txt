@@ -20,6 +20,7 @@ qt_add_library(QtGlueObj OBJECT
 
     CVariant.cxx
     CModelIndex.cxx
+    CModelIndex.hxx
 )
 
 target_link_libraries(QtGlueObj PRIVATE Qt6::Widgets)

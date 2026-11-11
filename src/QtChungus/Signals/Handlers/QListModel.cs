@@ -1,8 +1,34 @@
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Linq.Expressions;
 
 namespace QtChungus.Internal;
 
-public class QModelColumn<TRow, TValue> : IQModelColumn<TRow>
+public class QcList<T> : Collection<T>
+{
+    protected override void InsertItem(int index, T item)
+    {
+        base.InsertItem(index, item);
+    }
+
+    protected override void RemoveItem(int index)
+    {
+        base.RemoveItem(index);
+    }
+
+    protected override void SetItem(int index, T item)
+    {
+        base.SetItem(index, item);
+    }
+
+    protected override void ClearItems()
+    {
+        base.ClearItems();
+    }
+}
+
+public class QcProxyModelColumn<TRow, TValue> : IQcModelColumn<TRow>
     where TRow : class
 {
     private readonly string _caption;
@@ -10,7 +36,7 @@ public class QModelColumn<TRow, TValue> : IQModelColumn<TRow>
     private readonly ViewModelSetMethod<TRow, TValue>? _setMethod;
     private readonly CVariant.TypeCode _type;
 
-    public QModelColumn(Expression<Func<TRow, TValue>> accessor, string? caption = null)
+    public QcProxyModelColumn(Expression<Func<TRow, TValue>> accessor, string? caption = null)
     {
         _type = CVariant.GetTypeCodeOrThrow<TValue>();
         if (!ExpressionHelper.TryParseProperty(accessor, out var propertyInfo))
@@ -22,14 +48,14 @@ public class QModelColumn<TRow, TValue> : IQModelColumn<TRow>
         _setMethod = propertyInfo.SetMethod?.CreateDelegate<ViewModelSetMethod<TRow, TValue>>();
     }
 
-    CVariant IQModelColumn<TRow>.Caption => _caption;
-    CVariant IQModelColumn<TRow>.GetValue(TRow owner) => CVariant.Create(_getMethod(owner));
-    bool IQModelColumn<TRow>.Editable => _setMethod is not null;
-    void IQModelColumn<TRow>.SetValue(TRow owner, CVariant value) => _setMethod!(owner, value.Get<TValue>());
-    CVariant.TypeCode IQModelColumn<TRow>.Type => _type;
+    CVariant IQcModelColumn<TRow>.Caption => _caption;
+    CVariant IQcModelColumn<TRow>.GetValue(TRow owner) => CVariant.Create(_getMethod(owner));
+    bool IQcModelColumn<TRow>.Editable => _setMethod is not null;
+    void IQcModelColumn<TRow>.SetValue(TRow owner, CVariant value) => _setMethod!(owner, value.Get<TValue>());
+    CVariant.TypeCode IQcModelColumn<TRow>.Type => _type;
 }
 
-public interface IQModelColumn<T> where T : class
+public interface IQcModelColumn<T> where T : class
 {
     CVariant Caption { get; }
     CVariant GetValue(T owner);
@@ -38,20 +64,22 @@ public interface IQModelColumn<T> where T : class
     CVariant.TypeCode Type { get; }
 }
 
-public partial class QListModel<T> : QcAbstractItemModel where T : class
+public partial class QcProxyListModel<T> : QcAbstractItemModel where T : class
 {
     private readonly IList<T> _list;
-    private readonly IQModelColumn<T>[] _columns;
+    private readonly List<T> _listCopy;
+    private readonly IQcModelColumn<T>[] _columns;
 
-    public QListModel(IList<T> list, IQModelColumn<T>[] columns)
+    public QcProxyListModel(IList<T> list, IQcModelColumn<T>[] columns)
     {
         _list = list;
+        _listCopy = list.ToList();
         _columns = columns;
     }
 
     protected override CModelIndex CreateIndex(int row, int column, CModelIndex parent)
     {
-        return new CModelIndex(row, column);
+        return CreateIndexCore(row, column);
     }
 
     protected override int GetColumnCount(CModelIndex parent)

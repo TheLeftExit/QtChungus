@@ -24,8 +24,14 @@ internal static class QObjectHelpers
 
     public static QObjectStar SetHandle<T>(QObjectStar oldHandle, QObjectStar newHandle) where T : struct, IQObject
     {
-        if (!oldHandle.IsNull()) throw new InvalidOperationException("Attempted to overwrite a managed QObject's handle.");
-        if (!newHandle.IsAssignableTo<T>()) throw new InvalidOperationException("Attempted to assign a handle to a mismatched managed QObject type.");
+        if (!oldHandle.IsNull())
+        {
+            throw new InvalidOperationException("Attempted to overwrite a managed QObject's handle.");
+        }
+        if (!newHandle.IsAssignableTo<T>())
+        {
+            throw new InvalidOperationException($"Attempted to assign an unmanaged {newHandle.ClassName} to a managed {T.ClassName}.");
+        }
         return newHandle;
     }
 }

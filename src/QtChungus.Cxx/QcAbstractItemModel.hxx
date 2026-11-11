@@ -2,7 +2,7 @@
 #include <QMetaType>
 
 #include "CVariant.cxx"
-#include "CModelIndex.cxx"
+#include "CModelIndex.hxx"
 
 #ifndef QCABSTRACTITEMMODEL_H
 #define QCABSTRACTITEMMODEL_H
@@ -37,23 +37,19 @@ public:
         m_managedHandle = handle;
         m_vmt = *static_cast<QcAbstractItemModelVMT *>(vmt);
     }
-    void emitDataChanged(CModelIndex topLeft, CModelIndex bottomRight)
-    {
-        dataChanged(createIndexPublic(topLeft), createIndexPublic(bottomRight));
-    }
+    using QAbstractItemModel::dataChanged;
+    using QAbstractItemModel::beginInsertRows;
+    using QAbstractItemModel::endInsertRows;
+    using QAbstractItemModel::beginMoveRows;
+    using QAbstractItemModel::endMoveRows;
+    using QAbstractItemModel::beginRemoveRows;
+    using QAbstractItemModel::endRemoveRows;
+    using QAbstractItemModel::beginResetModel;
+    using QAbstractItemModel::endResetModel;
     void *managedHandle()
     {
         return m_managedHandle;
     }
-    QModelIndex createIndexPublic(CModelIndex index) const
-    {
-        if (index.IsValid)
-        {
-            return createIndex(index.Row, index.Column, index.InternalPointer);
-        }
-        return QModelIndex();
-    }
-
     int rowCount(const QModelIndex &parent = QModelIndex()) const override
     {
         return m_vmt.rowCount(this, parent);
@@ -72,11 +68,11 @@ public:
     }
     QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override
     {
-        return createIndexPublic(m_vmt.index(this, row, column, parent));
+        return m_vmt.index(this, row, column, parent);
     }
     QModelIndex parent(const QModelIndex &index) const override
     {
-        return createIndexPublic(m_vmt.parent(this, index));
+        return m_vmt.parent(this, index);
     }
     Qt::ItemFlags flags(const QModelIndex &index) const override
     {

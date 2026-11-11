@@ -1,29 +1,22 @@
-#include <QModelIndex>
+#include "CModelIndex.hxx"
+#include <QAbstractItemModel>
 
-#ifndef CMODELINDEX_H
-#define CMODELINDEX_H
-
-struct CModelIndex
-{
-    qint32 Row;
-    qint32 Column;
-    void *InternalPointer;
-    qint32 IsValid;
-
-    CModelIndex(QModelIndex index)
-    {
-        if (index.isValid())
-        {
-            Row = index.row();
-            Column = index.column();
-            InternalPointer = index.internalPointer();
-            IsValid = 1;
-        }
-        else
-        {
-            IsValid = 0;
-        }
+struct QAbstractItemModel2 : public QAbstractItemModel {
+    static QModelIndex createIndexPublic(const QAbstractItemModel& m, int row, int column, void* internalPointer) {
+        QModelIndex (QAbstractItemModel::*foo)(int, int, const void*) const = &QAbstractItemModel2::createIndex;
+        return (m.*foo)(row, column, internalPointer);
     }
 };
 
-#endif
+CModelIndex::CModelIndex(QModelIndex index)
+{
+    Row = index.row();
+    Column = index.column();
+    InternalPointer = index.internalPointer();
+    Model = dynamic_cast<const QAbstractItemModel *>(index.model());
+}
+
+CModelIndex::operator QModelIndex()
+{
+    return QAbstractItemModel2::createIndexPublic(*Model, Row, Column, InternalPointer);
+}

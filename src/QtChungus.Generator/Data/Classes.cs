@@ -94,7 +94,7 @@ public static partial class QTypes
 
     public static QObjectType QcAbstractItemModel = new(QAbstractItemModel, x => [
         x.Constructor(VoidStar["handle"], VoidStar["vmt"]),
-        x.Method(null, "emitDataChanged", CModelIndex["topLeft"], CModelIndex["buttomRight"]),
+        x.Method(null, "dataChanged", CModelIndex["topLeft"], CModelIndex["buttomRight"]),
         x.Method(VoidStar, "managedHandle")
     ], csName: "QcAbstractItemModel_Unmanaged");
 

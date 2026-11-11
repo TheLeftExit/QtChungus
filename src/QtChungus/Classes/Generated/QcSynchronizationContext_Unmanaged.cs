@@ -9,7 +9,7 @@ using static QtChungus.Internal.QObjectHelpers;
 
 namespace QtChungus.Internal;
 
-internal unsafe readonly partial struct QcSynchronizationContext_Unmanaged
+public unsafe readonly partial struct QcSynchronizationContext_Unmanaged
 #region Inheritance
     : IQObject
 #endregion

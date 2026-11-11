@@ -9,7 +9,7 @@ using System.Runtime.InteropServices.Marshalling;
 
 namespace QtChungus.Internal;
 
-internal unsafe readonly partial struct QcSignalRouter_Unmanaged
+public unsafe readonly partial struct QcSignalRouter_Unmanaged
 #region Inheritance
     : IQObject
 #endregion

@@ -11,7 +11,7 @@ namespace QtChungus.Internal
         public required QObjectStar WidgetHandle { private get; init; }
         public required string? ViewModelPropertyName { private get; set; }
         public required ViewModelGetMethod<TViewModel, IList<TRow>> ViewModelGetMethod { private get; init; }
-        public required IQModelColumn<TRow>[] ModelColumns { private get; init; }
+        public required IQcModelColumn<TRow>[] ModelColumns { private get; init; }
 
         void ISignalHandler<TViewModel>.ProcessSignal(QObjectStar sender, ByteStar name, TViewModel viewModel)
         {
@@ -30,7 +30,7 @@ namespace QtChungus.Internal
             }
 
             var newList = ViewModelGetMethod(sender);
-            var newModel = new QListModel<TRow>(newList, ModelColumns);
+            var newModel = new QcProxyListModel<TRow>(newList, ModelColumns);
             view.Model = newModel.UnmanagedModel;
         }
     }
@@ -43,11 +43,11 @@ namespace QtChungus.Internal
         where TViewModel : class
         where TRow : class
     {
-        private readonly List<IQModelColumn<TRow>> _columns = new();
+        private readonly List<IQcModelColumn<TRow>> _columns = new();
 
         public void AddColumn<TValue>(Expression<Func<TRow, TValue>> accessor, string? caption = null)
         {
-            _columns.Add(new QModelColumn<TRow, TValue>(accessor, caption));
+            _columns.Add(new QcProxyModelColumn<TRow, TValue>(accessor, caption));
         }
 
         public ListModelBinding<TViewModel, TWidget, TRow> Build<TWidget>() where TWidget : struct, IQObject

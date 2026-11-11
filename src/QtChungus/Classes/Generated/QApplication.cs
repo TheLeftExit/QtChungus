@@ -86,22 +86,17 @@ public unsafe readonly partial struct QApplication
         using var sc = new QcSynchronizationContext();
         SynchronizationContext.SetSynchronizationContext(sc); // Remove this line for very noticeable race conditions in the UI!
 
-        var qApp = this;
-        qApp.setQuitOnLastWindowClosed(false);
-        mainFunc().ContinueWith(task =>
+        try
         {
-            if (task.Exception is not null)
-            {
-                Console.WriteLine(task.Exception);
-                qApp.exit(task.Exception.HResult);
-            }
-
-            qApp.exit(task.Result);
-        }, TaskContinuationOptions.ExecuteSynchronously);
-        qApp.exec();
-
-        SynchronizationContext.SetSynchronizationContext(oldSc);
-
+            var qApp = this;
+            qApp.setQuitOnLastWindowClosed(false);
+            ((Action)(async() => qApp.exit(await mainFunc())))();
+            qApp.exec();
+        }
+        finally
+        {
+            SynchronizationContext.SetSynchronizationContext(oldSc);
+        }
     }
     #endregion
 }

@@ -62,7 +62,7 @@ public partial class QObjectType : QType
 
     public string IncludePath => CsName.StartsWith("Qc") ? $"\"{CppName}.hxx\"" : $"<{CppName}>";
     public string Namespace => CsName.StartsWith("Qc") ? "QtChungus.Internal" : "QtChungus";
-    public string AccessModifier => CsName.StartsWith("Qc") ? "internal" : "public";
+    public string AccessModifier => "public";//CsName.StartsWith("Qc") ? "internal" : "public";
 
 
     public QMethod[] Methods => methods.Value;

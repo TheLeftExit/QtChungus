@@ -8,17 +8,16 @@ public struct CModelIndex
     public int Row { get; }
     public int Column { get; }
     public nint InternalPointer { get; }
-    private int _isValid;
+    public QcAbstractItemModel_Unmanaged Model { get; }
 
     public bool IsValid
     {
-        get => _isValid != 0;
+        get => !Model.Handle.IsNull();
     }
 
-    public CModelIndex(int row, int column, nint internalPointer = 0)
+    public CModelIndex(QcAbstractItemModel_Unmanaged model, int row, int column, nint internalPointer = 0)
     {
-        (Row, Column, InternalPointer) = (row, column, internalPointer);
-        _isValid = 1;
+        (Model, Row, Column, InternalPointer) = (model, row, column, internalPointer);
     }
 }
 
@@ -78,6 +77,10 @@ public abstract unsafe partial class QcAbstractItemModel : IDisposable
         return sender.ManagedModel.CreateIndex(row, column, parent);
     }
     protected abstract CModelIndex CreateIndex(int row, int column, CModelIndex parent);
+    protected CModelIndex CreateIndexCore(int row, int column, nint internalPointer = 0)
+    {
+        return new(UnmanagedModel, row, column, internalPointer);
+    }
 
     [UnmanagedCallersOnly]
     private static CModelIndex parent(QcAbstractItemModel_Unmanaged sender, CModelIndex index)
