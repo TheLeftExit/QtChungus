@@ -3,6 +3,8 @@ QtChungus is:
 - an opinionated thin .NET wrapper around the [Qt Widgets](https://doc.qt.io/qt-6/qtwidgets-index.html) library,
 - my pet project and a sink for my free time.
 
+![](/docs/sample.png)
+
 Technical overview:
 - Designed to be distributed as a NuGet package that "just works", despite the complexity described below.
 - NativeAOT-compatible, designed for performance and reasonably minimal allocations.
