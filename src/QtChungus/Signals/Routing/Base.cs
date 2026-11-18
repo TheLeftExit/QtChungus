@@ -6,7 +6,7 @@ public interface ISignalPipelineBuilder<TViewModel>
     void AddSignalHandler(ISignalHandler<TViewModel> signalHandler);
 }
 
-public interface ISignalHandler<TViewModel>
+public interface ISignalHandler<TViewModel> : IDisposable
     where TViewModel : class
 {
     void ProcessSignal(QObjectStar sender, ByteStar name, TViewModel viewModel);

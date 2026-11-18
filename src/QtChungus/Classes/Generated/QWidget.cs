@@ -22,35 +22,35 @@ public unsafe readonly partial struct QWidget
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(55, out var result, parameters);
+        default(QObjectStar).Invoke(66, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private bool isVisible()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(56, out var result, parameters);
+        Handle.Invoke(67, out var result, parameters);
         return result.Get<bool>();
     }
     private QLayout layout()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(57, out var result, parameters);
+        Handle.Invoke(68, out var result, parameters);
         return QLayout.FromHandle(result.Get<QObjectStar>());
     }
     private void setLayout(QLayout value)
     {
         CVariant* parameters = stackalloc CVariant[] { value.Handle };
-        Handle.Invoke(58, out var result, parameters);
+        Handle.Invoke(69, out var result, parameters);
     }
     private void setVisible(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(59, out var result, parameters);
+        Handle.Invoke(70, out var result, parameters);
     }
     private void show()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(60, out var result, parameters);
+        Handle.Invoke(71, out var result, parameters);
     }
 
     // Inherited from QObject

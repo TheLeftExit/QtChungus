@@ -1,6 +1,5 @@
 #include <QObject>
 #include <QMetaObject>
-#include <QApplication>
 
 #ifndef QCSYNCHRONIZATIONCONTEXT_H
 #define QCSYNCHRONIZATIONCONTEXT_H

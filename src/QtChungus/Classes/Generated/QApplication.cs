@@ -22,30 +22,30 @@ public unsafe readonly partial struct QApplication
     private static QObjectStar @new(int* argc, byte** argv)
     {
         CVariant* parameters = stackalloc CVariant[] { (nint)argc, (nint)argv };
-        default(QObjectStar).Invoke(4, out var result, parameters);
+        default(QObjectStar).Invoke(7, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private int exec()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(5, out var result, parameters);
+        Handle.Invoke(8, out var result, parameters);
         return result.Get<int>();
     }
     private void exit(int returnCode)
     {
         CVariant* parameters = stackalloc CVariant[] { returnCode };
-        Handle.Invoke(6, out var result, parameters);
+        Handle.Invoke(9, out var result, parameters);
     }
     private bool quitOnLastWindowClosed()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(7, out var result, parameters);
+        Handle.Invoke(10, out var result, parameters);
         return result.Get<bool>();
     }
     private void setQuitOnLastWindowClosed(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(8, out var result, parameters);
+        Handle.Invoke(11, out var result, parameters);
     }
 
     // Inherited from QObject
@@ -90,7 +90,7 @@ public unsafe readonly partial struct QApplication
         {
             var qApp = this;
             qApp.setQuitOnLastWindowClosed(false);
-            ((Action)(async() => qApp.exit(await mainFunc())))();
+            ((Action)(async () => qApp.exit(await mainFunc())))();
             qApp.exec();
         }
         finally

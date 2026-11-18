@@ -48,14 +48,19 @@ public static partial class QTypes
         ..x.Property(QString, "placeholderText")
     ]);
 
+    public static QObjectType QItemSelectionModel = new(QObject);
     public static QObjectType QAbstractItemModel = new(QObject);
     public static QObjectType QAbstractItemView = new(QFrame, x => [
-        ..x.Property(QAbstractItemModel, "model")
+        ..x.Property(QAbstractItemModel, "model"),
+        ..x.Property(CModelIndex, "currentIndex"),
+        x.Method(QItemSelectionModel, "selectionModel")
     ]);
     public static QObjectType QTreeView = new(QAbstractItemView, x => [
         x.Constructor(),
         ..x.Property(Bool, "rootIsDecorated")
     ]);
+    
+
     public static QObjectType QGroupBox = new(QWidget, x => [
         x.Constructor(),
         ..x.Property(QString, "title")
@@ -94,8 +99,17 @@ public static partial class QTypes
 
     public static QObjectType QcAbstractItemModel = new(QAbstractItemModel, x => [
         x.Constructor(VoidStar["handle"], VoidStar["vmt"]),
+        x.Method(VoidStar, "managedHandle"),
+        // !!!
         x.Method(null, "dataChanged", CModelIndex["topLeft"], CModelIndex["buttomRight"]),
-        x.Method(VoidStar, "managedHandle")
+        x.Method(null, "beginInsertRows", CModelIndex["parent"], Int["first"], Int["last"]),
+        x.Method(null, "endInsertRows"),
+        x.Method(null, "beginMoveRows", CModelIndex["sourceParent"], Int["sourceFirst"], Int["sourceLast"], CModelIndex["destinationParent"], Int["destinationRow"]),
+        x.Method(null, "endMoveRows"),
+        x.Method(null, "beginRemoveRows", CModelIndex["parent"], Int["first"], Int["last"]),
+        x.Method(null, "endRemoveRows"),
+        x.Method(null, "beginResetModel"),
+        x.Method(null, "endResetModel")
     ], csName: "QcAbstractItemModel_Unmanaged");
 
     public static QObjectType QcSignalRouter = new(QObject, x => [

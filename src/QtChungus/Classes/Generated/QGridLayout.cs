@@ -22,38 +22,38 @@ public unsafe readonly partial struct QGridLayout
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(24, out var result, parameters);
+        default(QObjectStar).Invoke(35, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private void addLayout(QLayout layout, int row, int column, int rowSpan, int columnSpan, QtAlignment alignment)
     {
         CVariant* parameters = stackalloc CVariant[] { layout.Handle, row, column, rowSpan, columnSpan, Unsafe.BitCast<QtAlignment, long>(alignment) };
-        Handle.Invoke(25, out var result, parameters);
+        Handle.Invoke(36, out var result, parameters);
     }
     private void addWidget(QWidget widget, int row, int column, int rowSpan, int columnSpan, QtAlignment alignment)
     {
         CVariant* parameters = stackalloc CVariant[] { widget.Handle, row, column, rowSpan, columnSpan, Unsafe.BitCast<QtAlignment, long>(alignment) };
-        Handle.Invoke(26, out var result, parameters);
+        Handle.Invoke(37, out var result, parameters);
     }
     private void setColumnMinimumWidth(int column, int minSize)
     {
         CVariant* parameters = stackalloc CVariant[] { column, minSize };
-        Handle.Invoke(27, out var result, parameters);
+        Handle.Invoke(38, out var result, parameters);
     }
     private void setColumnStretch(int column, int stretch)
     {
         CVariant* parameters = stackalloc CVariant[] { column, stretch };
-        Handle.Invoke(28, out var result, parameters);
+        Handle.Invoke(39, out var result, parameters);
     }
     private void setRowMinimumHeight(int row, int minSize)
     {
         CVariant* parameters = stackalloc CVariant[] { row, minSize };
-        Handle.Invoke(29, out var result, parameters);
+        Handle.Invoke(40, out var result, parameters);
     }
     private void setRowStretch(int row, int stretch)
     {
         CVariant* parameters = stackalloc CVariant[] { row, stretch };
-        Handle.Invoke(30, out var result, parameters);
+        Handle.Invoke(41, out var result, parameters);
     }
 
     // Inherited from QLayout

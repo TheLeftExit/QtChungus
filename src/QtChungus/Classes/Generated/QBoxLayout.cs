@@ -22,17 +22,17 @@ public unsafe readonly partial struct QBoxLayout
     private void addLayout(QLayout layout, int stretch)
     {
         CVariant* parameters = stackalloc CVariant[] { layout.Handle, stretch };
-        Handle.Invoke(9, out var result, parameters);
+        Handle.Invoke(12, out var result, parameters);
     }
     private void addStretch(int stretch)
     {
         CVariant* parameters = stackalloc CVariant[] { stretch };
-        Handle.Invoke(10, out var result, parameters);
+        Handle.Invoke(13, out var result, parameters);
     }
     private void addWidget(QWidget widget, int stretch, QtAlignment alignment)
     {
         CVariant* parameters = stackalloc CVariant[] { widget.Handle, stretch, Unsafe.BitCast<QtAlignment, long>(alignment) };
-        Handle.Invoke(11, out var result, parameters);
+        Handle.Invoke(14, out var result, parameters);
     }
 
     // Inherited from QLayout

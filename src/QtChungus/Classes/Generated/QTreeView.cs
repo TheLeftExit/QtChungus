@@ -22,34 +22,51 @@ public unsafe readonly partial struct QTreeView
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(51, out var result, parameters);
+        default(QObjectStar).Invoke(62, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private bool rootIsDecorated()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(52, out var result, parameters);
+        Handle.Invoke(63, out var result, parameters);
         return result.Get<bool>();
     }
     private void setRootIsDecorated(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(53, out var result, parameters);
+        Handle.Invoke(64, out var result, parameters);
     }
 
     // Inherited from QAbstractItemView
     public static implicit operator QAbstractItemView(QTreeView source) => QAbstractItemView.FromHandle(source.Handle);
     public static explicit operator QTreeView(QAbstractItemView source) => QTreeView.FromHandle(source.Handle);
-    private QAbstractItemModel model()
+    private CModelIndex currentIndex()
     {
         CVariant* parameters = stackalloc CVariant[] { };
         Handle.Invoke(2, out var result, parameters);
+        return result.ToCustomType<CModelIndex>();
+    }
+    private QAbstractItemModel model()
+    {
+        CVariant* parameters = stackalloc CVariant[] { };
+        Handle.Invoke(3, out var result, parameters);
         return QAbstractItemModel.FromHandle(result.Get<QObjectStar>());
+    }
+    private QItemSelectionModel selectionModel()
+    {
+        CVariant* parameters = stackalloc CVariant[] { };
+        Handle.Invoke(4, out var result, parameters);
+        return QItemSelectionModel.FromHandle(result.Get<QObjectStar>());
+    }
+    private void setCurrentIndex(CModelIndex value)
+    {
+        CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(value) };
+        Handle.Invoke(5, out var result, parameters);
     }
     private void setModel(QAbstractItemModel value)
     {
         CVariant* parameters = stackalloc CVariant[] { value.Handle };
-        Handle.Invoke(3, out var result, parameters);
+        Handle.Invoke(6, out var result, parameters);
     }
 
     // Inherited from QFrame
@@ -62,29 +79,29 @@ public unsafe readonly partial struct QTreeView
     private bool isVisible()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(56, out var result, parameters);
+        Handle.Invoke(67, out var result, parameters);
         return result.Get<bool>();
     }
     private QLayout layout()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(57, out var result, parameters);
+        Handle.Invoke(68, out var result, parameters);
         return QLayout.FromHandle(result.Get<QObjectStar>());
     }
     private void setLayout(QLayout value)
     {
         CVariant* parameters = stackalloc CVariant[] { value.Handle };
-        Handle.Invoke(58, out var result, parameters);
+        Handle.Invoke(69, out var result, parameters);
     }
     private void setVisible(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(59, out var result, parameters);
+        Handle.Invoke(70, out var result, parameters);
     }
     private void show()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(60, out var result, parameters);
+        Handle.Invoke(71, out var result, parameters);
     }
 
     // Inherited from QObject
@@ -99,5 +116,7 @@ public unsafe readonly partial struct QTreeView
         RootIsDecorated = false;
     }
     public bool RootIsDecorated { get => rootIsDecorated(); set => setRootIsDecorated(value); }
+    [QtSignal("activated(QModelIndex)")]
+    public void OnItemActivated() => ThrowSignal();
     #endregion
 }

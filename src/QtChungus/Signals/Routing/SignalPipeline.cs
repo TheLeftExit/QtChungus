@@ -15,6 +15,14 @@ public sealed class SignalPipeline<TViewModel> : ISignalPipeline<TViewModel>
         _signalHandlers.Add(signalHandler);
     }
 
+    public void Dispose()
+    {
+        foreach (var handler in _signalHandlers)
+        {
+            handler.Dispose();
+        }
+    }
+
     public void ProcessPropertyChanged(TViewModel viewModel, string? propertyName)
     {
         foreach (var handler in _signalHandlers)

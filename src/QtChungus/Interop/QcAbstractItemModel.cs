@@ -77,10 +77,6 @@ public abstract unsafe partial class QcAbstractItemModel : IDisposable
         return sender.ManagedModel.CreateIndex(row, column, parent);
     }
     protected abstract CModelIndex CreateIndex(int row, int column, CModelIndex parent);
-    protected CModelIndex CreateIndexCore(int row, int column, nint internalPointer = 0)
-    {
-        return new(UnmanagedModel, row, column, internalPointer);
-    }
 
     [UnmanagedCallersOnly]
     private static CModelIndex parent(QcAbstractItemModel_Unmanaged sender, CModelIndex index)
@@ -102,11 +98,6 @@ public abstract unsafe partial class QcAbstractItemModel : IDisposable
         return sender.ManagedModel.TrySetData(index, value, role) ? 1 : 0;
     }
     protected abstract bool TrySetData(CModelIndex index, CVariant value, QtItemDataRole role);
-
-    protected void EmitDataChanged(CModelIndex topLeft, CModelIndex bottomRight)
-    {
-        _unmanagedHandle.EmitDataChanged(topLeft, bottomRight);
-    }
 
     public virtual void Dispose()
     {

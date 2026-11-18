@@ -22,18 +22,18 @@ public unsafe readonly partial struct QcSignalRouter_Unmanaged
     private static QObjectStar @new(delegate* unmanaged<QObjectStar, byte*, void> route)
     {
         CVariant* parameters = stackalloc CVariant[] { (nint)route };
-        default(QObjectStar).Invoke(15, out var result, parameters);
+        default(QObjectStar).Invoke(26, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private void connectEventsCore(QObjectStar target)
     {
         CVariant* parameters = stackalloc CVariant[] { target };
-        Handle.Invoke(16, out var result, parameters);
+        Handle.Invoke(27, out var result, parameters);
     }
     private void connectSignalCore(QObjectStar target, byte* signalName)
     {
         CVariant* parameters = stackalloc CVariant[] { target, (nint)signalName };
-        Handle.Invoke(17, out var result, parameters);
+        Handle.Invoke(28, out var result, parameters);
     }
 
     // Inherited from QObject

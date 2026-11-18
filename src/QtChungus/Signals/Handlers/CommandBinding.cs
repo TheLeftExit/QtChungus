@@ -7,19 +7,30 @@ namespace QtChungus.Internal
         where TViewModel : class
         where TWidget : struct, IQObject
     {
-        public required TWidget Widget { private get; init; }
-        public required byte[] SignalName { private get; init; }
-        public required ViewModelCommand<TViewModel> ViewModelCommandMethod { private get; init; }
+        private readonly TWidget _widget;
+        private readonly WidgetSignalInfo _signalInfo;
+        private readonly ViewModelCommandInfo<TViewModel> _commandInfo;
+
+        public CommandBinding(TWidget widget, WidgetSignalInfo signalInfo, ViewModelCommandInfo<TViewModel> commandInfo)
+        {
+            _widget = widget;
+            _signalInfo = signalInfo;
+            _commandInfo = commandInfo;
+
+            signalInfo.Connect(widget);
+        }
 
         void ISignalHandler<TViewModel>.ProcessSignal(QObjectStar sender, ByteStar name, TViewModel viewModel)
         {
-            if (sender != Widget.Handle) return;
-            if (name != SignalName) return;
+            if (sender != _widget.Handle) return;
+            if (!_signalInfo.TestSignalName(name)) return;
 
-            ViewModelCommandMethod(viewModel);
+            _commandInfo.Invoke(viewModel);
         }
 
         void ISignalHandler<TViewModel>.ProcessPropertyChanged(TViewModel sender, string? propertyName) { }
+
+        void IDisposable.Dispose() { }
     }
 }
 
@@ -37,31 +48,11 @@ namespace QtChungus
             where TViewModel : class
             where TWidget : struct, IQObject
         {
-            if (!ExpressionHelper.TryParseMethod(widgetCommandSelector, out var controlCommand))
-            {
-                throw new NotSupportedException();
-            }
-            if (controlCommand.GetCustomAttribute<QtSignalAttribute>() is not QtSignalAttribute signalInfo)
-            {
-                throw new NotSupportedException();
-            }
-            if (!ExpressionHelper.TryParseMethod(viewModelCommandSelector, out var viewModelCommand))
-            {
-                throw new NotSupportedException();
-            }
-            if (viewModelCommand.ReturnType != typeof(void) || viewModelCommand.GetParameters().Length != 0)
-            {
-                throw new NotSupportedException();
-            }
-
-            QcSignalRouter.ConnectSignal(widget.Handle, signalInfo.SignalSignature);
-
-            builder.AddSignalHandler(new CommandBinding<TViewModel, TWidget>
-            {
-                SignalName = signalInfo.SignalName,
-                ViewModelCommandMethod = viewModelCommand.CreateDelegate<ViewModelCommand<TViewModel>>(),
-                Widget = widget
-            });
+            builder.AddSignalHandler(new CommandBinding<TViewModel, TWidget>(
+                widget: widget,
+                signalInfo: WidgetSignalInfo.FromMethod(widgetCommandSelector),
+                commandInfo: ViewModelCommandInfo<TViewModel>.FromMethod(viewModelCommandSelector)
+            ));
         }
     }
 }

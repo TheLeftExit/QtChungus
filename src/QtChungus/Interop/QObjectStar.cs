@@ -29,7 +29,11 @@ public readonly partial record struct QObjectStar(nint Handle)
 
     [LibraryImport(libraryName)]
     private static partial void QcDelete(QObjectStar target);
-    internal void Dispose() => QcDelete(this);
+    internal void Dispose()
+    {
+        if (IsNull()) throw new ArgumentNullException(nameof(QObject.Handle));
+        QcDelete(this);
+    }
 
     [LibraryImport(libraryName)]
     private static partial QObjectStar QcParent(QObjectStar target);

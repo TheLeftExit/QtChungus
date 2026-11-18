@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 
 namespace QtChungus.Internal;
@@ -19,6 +20,13 @@ public readonly ref struct ByteStar
     // Implemented to satisfy compiler diagnostics, throws similarly to ReadOnlySpan's implementation of the same methods.
     public override bool Equals([NotNullWhen(true)] object? obj) => throw new NotSupportedException();
     public override int GetHashCode() => throw new NotSupportedException();
+    public override string ToString()
+    {
+        fixed (byte* pointer = Value)
+        {
+            return Utf8StringMarshaller.ConvertToManaged(pointer)!;
+        }
+    }
 }
 
 public interface ISignalReceiver
@@ -34,7 +42,7 @@ public class AdHocSignalReceiver(Action<QObjectStar, ByteStar> processSignal) : 
 public unsafe static partial class QcSignalRouter
 {
     private static Lazy<QcSignalRouter_Unmanaged> _router = new(() => new(&RouteSignalCore));
-    public static void ConnectSignal(QObjectStar target, string signalName) => _router.Value.ConnectSignal(target, signalName);
+    public static void ConnectSignal(QObjectStar target, string signalSignature) => _router.Value.ConnectSignal(target, signalSignature);
     public static void ConnectEvents(QObjectStar target) => _router.Value.ConnectEvents(target);
 
     [UnmanagedCallersOnly]

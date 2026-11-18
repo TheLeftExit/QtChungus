@@ -46,18 +46,5 @@ public abstract class View<TWindow, TViewModel> : ViewBase<TWindow, TViewModel>
     where TWindow : struct, IQWindow
     where TViewModel : class
 {
-    protected View() : base(new TWindow())
-    {
-        Configure(Window, Pipeline);
-    }
-
-    protected abstract void Configure(TWindow window, ISignalPipelineBuilder<TViewModel> builder);
-}
-
-public class MyView : View<QMainWindow, object>
-{
-    protected override void Configure(QMainWindow window, ISignalPipelineBuilder<object> builder)
-    {
-        throw new NotImplementedException();
-    }
+    protected View() : base(new TWindow()) { }
 }

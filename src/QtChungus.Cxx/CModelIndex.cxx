@@ -1,9 +1,9 @@
 #include "CModelIndex.hxx"
 #include <QAbstractItemModel>
 
-struct QAbstractItemModel2 : public QAbstractItemModel {
+struct HelperClass : public QAbstractItemModel {
     static QModelIndex createIndexPublic(const QAbstractItemModel& m, int row, int column, void* internalPointer) {
-        QModelIndex (QAbstractItemModel::*foo)(int, int, const void*) const = &QAbstractItemModel2::createIndex;
+        QModelIndex (QAbstractItemModel::*foo)(int, int, const void*) const = &HelperClass::createIndex;
         return (m.*foo)(row, column, internalPointer);
     }
 };
@@ -18,5 +18,5 @@ CModelIndex::CModelIndex(QModelIndex index)
 
 CModelIndex::operator QModelIndex()
 {
-    return QAbstractItemModel2::createIndexPublic(*Model, Row, Column, InternalPointer);
+    return HelperClass::createIndexPublic(*Model, Row, Column, InternalPointer);
 }

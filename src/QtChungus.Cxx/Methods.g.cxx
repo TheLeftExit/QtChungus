@@ -9,6 +9,7 @@
 #include <QFrame>
 #include <QLabel>
 #include <QLineEdit>
+#include <QItemSelectionModel>
 #include <QAbstractItemModel>
 #include <QAbstractItemView>
 #include <QTreeView>
@@ -32,180 +33,213 @@ extern "C" void QcInvoke(int methodId, QObject *target, CVariant *returnValue, C
         *returnValue = dynamic_cast<QAbstractButton *>(target)->text();
         return;
     case 2:
-        *returnValue = dynamic_cast<QAbstractItemView *>(target)->model();
+        *returnValue = CVariant::FromCustomType(dynamic_cast<QAbstractItemView *>(target)->currentIndex());
         return;
     case 3:
-        dynamic_cast<QAbstractItemView *>(target)->setModel(dynamic_cast<QAbstractItemModel *>(static_cast<QObject *>(parameters[0])));
+        *returnValue = dynamic_cast<QAbstractItemView *>(target)->model();
         return;
     case 4:
-        *returnValue = new QApplication(*static_cast<int *>(static_cast<void *>(parameters[0])), static_cast<char **>(static_cast<void *>(parameters[1])));
+        *returnValue = dynamic_cast<QAbstractItemView *>(target)->selectionModel();
         return;
     case 5:
-        *returnValue = dynamic_cast<QApplication *>(target)->exec();
+        dynamic_cast<QAbstractItemView *>(target)->setCurrentIndex(parameters[0].ToCustomType<CModelIndex>());
         return;
     case 6:
-        dynamic_cast<QApplication *>(target)->exit(static_cast<qint32>(parameters[0]));
+        dynamic_cast<QAbstractItemView *>(target)->setModel(dynamic_cast<QAbstractItemModel *>(static_cast<QObject *>(parameters[0])));
         return;
     case 7:
-        *returnValue = dynamic_cast<QApplication *>(target)->quitOnLastWindowClosed();
+        *returnValue = new QApplication(*static_cast<int *>(static_cast<void *>(parameters[0])), static_cast<char **>(static_cast<void *>(parameters[1])));
         return;
     case 8:
-        dynamic_cast<QApplication *>(target)->setQuitOnLastWindowClosed(static_cast<bool>(parameters[0]));
+        *returnValue = dynamic_cast<QApplication *>(target)->exec();
         return;
     case 9:
-        dynamic_cast<QBoxLayout *>(target)->addLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]));
+        dynamic_cast<QApplication *>(target)->exit(static_cast<qint32>(parameters[0]));
         return;
     case 10:
-        dynamic_cast<QBoxLayout *>(target)->addStretch(static_cast<qint32>(parameters[0]));
+        *returnValue = dynamic_cast<QApplication *>(target)->quitOnLastWindowClosed();
         return;
     case 11:
-        dynamic_cast<QBoxLayout *>(target)->addWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[2])));
+        dynamic_cast<QApplication *>(target)->setQuitOnLastWindowClosed(static_cast<bool>(parameters[0]));
         return;
     case 12:
-        *returnValue = new QcAbstractItemModel(static_cast<void*>(parameters[0]), static_cast<void*>(parameters[1]));
+        dynamic_cast<QBoxLayout *>(target)->addLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]));
         return;
     case 13:
-        dynamic_cast<QcAbstractItemModel *>(target)->dataChanged(parameters[0].ToCustomType<CModelIndex>(), parameters[1].ToCustomType<CModelIndex>());
+        dynamic_cast<QBoxLayout *>(target)->addStretch(static_cast<qint32>(parameters[0]));
         return;
     case 14:
-        *returnValue = dynamic_cast<QcAbstractItemModel *>(target)->managedHandle();
+        dynamic_cast<QBoxLayout *>(target)->addWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[2])));
         return;
     case 15:
-        *returnValue = new QcSignalRouter(reinterpret_cast<void (*)(QObject *, const char *)>(static_cast<void *>(parameters[0])));
+        *returnValue = new QcAbstractItemModel(static_cast<void*>(parameters[0]), static_cast<void*>(parameters[1]));
         return;
     case 16:
-        dynamic_cast<QcSignalRouter *>(target)->connectEventsCore(static_cast<QObject *>(parameters[0]));
+        dynamic_cast<QcAbstractItemModel *>(target)->beginInsertRows(parameters[0].ToCustomType<CModelIndex>(), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]));
         return;
     case 17:
-        dynamic_cast<QcSignalRouter *>(target)->connectSignalCore(static_cast<QObject *>(parameters[0]), static_cast<char *>(static_cast<void *>(parameters[1])));
+        dynamic_cast<QcAbstractItemModel *>(target)->beginMoveRows(parameters[0].ToCustomType<CModelIndex>(), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]), parameters[3].ToCustomType<CModelIndex>(), static_cast<qint32>(parameters[4]));
         return;
     case 18:
-        *returnValue = new QcSynchronizationContext(reinterpret_cast<void (*)(void *, void *)>(static_cast<void *>(parameters[0])));
+        dynamic_cast<QcAbstractItemModel *>(target)->beginRemoveRows(parameters[0].ToCustomType<CModelIndex>(), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]));
         return;
     case 19:
-        dynamic_cast<QcSynchronizationContext *>(target)->postCallback(static_cast<void*>(parameters[0]), static_cast<void*>(parameters[1]));
+        dynamic_cast<QcAbstractItemModel *>(target)->beginResetModel();
         return;
     case 20:
-        *returnValue = new QFormLayout();
+        dynamic_cast<QcAbstractItemModel *>(target)->dataChanged(parameters[0].ToCustomType<CModelIndex>(), parameters[1].ToCustomType<CModelIndex>());
         return;
     case 21:
-        dynamic_cast<QFormLayout *>(target)->addRow(static_cast<QString>(parameters[0]), dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[1])));
+        dynamic_cast<QcAbstractItemModel *>(target)->endInsertRows();
         return;
     case 22:
-        dynamic_cast<QFormLayout *>(target)->addRow(static_cast<QString>(parameters[0]), dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[1])));
+        dynamic_cast<QcAbstractItemModel *>(target)->endMoveRows();
         return;
     case 23:
-        *returnValue = new QFrame();
+        dynamic_cast<QcAbstractItemModel *>(target)->endRemoveRows();
         return;
     case 24:
-        *returnValue = new QGridLayout();
+        dynamic_cast<QcAbstractItemModel *>(target)->endResetModel();
         return;
     case 25:
-        dynamic_cast<QGridLayout *>(target)->addLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]), static_cast<qint32>(parameters[3]), static_cast<qint32>(parameters[4]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[5])));
+        *returnValue = dynamic_cast<QcAbstractItemModel *>(target)->managedHandle();
         return;
     case 26:
-        dynamic_cast<QGridLayout *>(target)->addWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]), static_cast<qint32>(parameters[3]), static_cast<qint32>(parameters[4]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[5])));
+        *returnValue = new QcSignalRouter(reinterpret_cast<void (*)(QObject *, const char *)>(static_cast<void *>(parameters[0])));
         return;
     case 27:
-        dynamic_cast<QGridLayout *>(target)->setColumnMinimumWidth(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
+        dynamic_cast<QcSignalRouter *>(target)->connectEventsCore(static_cast<QObject *>(parameters[0]));
         return;
     case 28:
-        dynamic_cast<QGridLayout *>(target)->setColumnStretch(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
+        dynamic_cast<QcSignalRouter *>(target)->connectSignalCore(static_cast<QObject *>(parameters[0]), static_cast<char *>(static_cast<void *>(parameters[1])));
         return;
     case 29:
-        dynamic_cast<QGridLayout *>(target)->setRowMinimumHeight(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
+        *returnValue = new QcSynchronizationContext(reinterpret_cast<void (*)(void *, void *)>(static_cast<void *>(parameters[0])));
         return;
     case 30:
-        dynamic_cast<QGridLayout *>(target)->setRowStretch(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
+        dynamic_cast<QcSynchronizationContext *>(target)->postCallback(static_cast<void*>(parameters[0]), static_cast<void*>(parameters[1]));
         return;
     case 31:
-        *returnValue = new QGroupBox();
+        *returnValue = new QFormLayout();
         return;
     case 32:
-        dynamic_cast<QGroupBox *>(target)->setTitle(static_cast<QString>(parameters[0]));
+        dynamic_cast<QFormLayout *>(target)->addRow(static_cast<QString>(parameters[0]), dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[1])));
         return;
     case 33:
-        *returnValue = dynamic_cast<QGroupBox *>(target)->title();
+        dynamic_cast<QFormLayout *>(target)->addRow(static_cast<QString>(parameters[0]), dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[1])));
         return;
     case 34:
-        *returnValue = new QHBoxLayout();
+        *returnValue = new QFrame();
         return;
     case 35:
-        *returnValue = new QLabel();
+        *returnValue = new QGridLayout();
         return;
     case 36:
-        dynamic_cast<QLabel *>(target)->setText(static_cast<QString>(parameters[0]));
+        dynamic_cast<QGridLayout *>(target)->addLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]), static_cast<qint32>(parameters[3]), static_cast<qint32>(parameters[4]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[5])));
         return;
     case 37:
-        *returnValue = dynamic_cast<QLabel *>(target)->text();
+        dynamic_cast<QGridLayout *>(target)->addWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])), static_cast<qint32>(parameters[1]), static_cast<qint32>(parameters[2]), static_cast<qint32>(parameters[3]), static_cast<qint32>(parameters[4]), static_cast<Qt::AlignmentFlag>(static_cast<qint64>(parameters[5])));
         return;
     case 38:
-        *returnValue = new QLineEdit();
+        dynamic_cast<QGridLayout *>(target)->setColumnMinimumWidth(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
         return;
     case 39:
-        *returnValue = dynamic_cast<QLineEdit *>(target)->placeholderText();
+        dynamic_cast<QGridLayout *>(target)->setColumnStretch(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
         return;
     case 40:
-        dynamic_cast<QLineEdit *>(target)->setPlaceholderText(static_cast<QString>(parameters[0]));
+        dynamic_cast<QGridLayout *>(target)->setRowMinimumHeight(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
         return;
     case 41:
-        dynamic_cast<QLineEdit *>(target)->setText(static_cast<QString>(parameters[0]));
+        dynamic_cast<QGridLayout *>(target)->setRowStretch(static_cast<qint32>(parameters[0]), static_cast<qint32>(parameters[1]));
         return;
     case 42:
-        *returnValue = dynamic_cast<QLineEdit *>(target)->text();
+        *returnValue = new QGroupBox();
         return;
     case 43:
-        *returnValue = new QMainWindow();
+        dynamic_cast<QGroupBox *>(target)->setTitle(static_cast<QString>(parameters[0]));
         return;
     case 44:
-        *returnValue = dynamic_cast<QMainWindow *>(target)->centralWidget();
+        *returnValue = dynamic_cast<QGroupBox *>(target)->title();
         return;
     case 45:
-        dynamic_cast<QMainWindow *>(target)->resize(static_cast<QSize>(parameters[0]));
+        *returnValue = new QHBoxLayout();
         return;
     case 46:
-        dynamic_cast<QMainWindow *>(target)->setCentralWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])));
+        *returnValue = new QLabel();
         return;
     case 47:
-        dynamic_cast<QMainWindow *>(target)->setWindowTitle(static_cast<QString>(parameters[0]));
+        dynamic_cast<QLabel *>(target)->setText(static_cast<QString>(parameters[0]));
         return;
     case 48:
-        *returnValue = dynamic_cast<QMainWindow *>(target)->size();
+        *returnValue = dynamic_cast<QLabel *>(target)->text();
         return;
     case 49:
-        *returnValue = dynamic_cast<QMainWindow *>(target)->windowTitle();
+        *returnValue = new QLineEdit();
         return;
     case 50:
-        *returnValue = new QPushButton();
+        *returnValue = dynamic_cast<QLineEdit *>(target)->placeholderText();
         return;
     case 51:
-        *returnValue = new QTreeView();
+        dynamic_cast<QLineEdit *>(target)->setPlaceholderText(static_cast<QString>(parameters[0]));
         return;
     case 52:
-        *returnValue = dynamic_cast<QTreeView *>(target)->rootIsDecorated();
+        dynamic_cast<QLineEdit *>(target)->setText(static_cast<QString>(parameters[0]));
         return;
     case 53:
-        dynamic_cast<QTreeView *>(target)->setRootIsDecorated(static_cast<bool>(parameters[0]));
+        *returnValue = dynamic_cast<QLineEdit *>(target)->text();
         return;
     case 54:
-        *returnValue = new QVBoxLayout();
+        *returnValue = new QMainWindow();
         return;
     case 55:
-        *returnValue = new QWidget();
+        *returnValue = dynamic_cast<QMainWindow *>(target)->centralWidget();
         return;
     case 56:
-        *returnValue = dynamic_cast<QWidget *>(target)->isVisible();
+        dynamic_cast<QMainWindow *>(target)->resize(static_cast<QSize>(parameters[0]));
         return;
     case 57:
-        *returnValue = dynamic_cast<QWidget *>(target)->layout();
+        dynamic_cast<QMainWindow *>(target)->setCentralWidget(dynamic_cast<QWidget *>(static_cast<QObject *>(parameters[0])));
         return;
     case 58:
-        dynamic_cast<QWidget *>(target)->setLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])));
+        dynamic_cast<QMainWindow *>(target)->setWindowTitle(static_cast<QString>(parameters[0]));
         return;
     case 59:
-        dynamic_cast<QWidget *>(target)->setVisible(static_cast<bool>(parameters[0]));
+        *returnValue = dynamic_cast<QMainWindow *>(target)->size();
         return;
     case 60:
+        *returnValue = dynamic_cast<QMainWindow *>(target)->windowTitle();
+        return;
+    case 61:
+        *returnValue = new QPushButton();
+        return;
+    case 62:
+        *returnValue = new QTreeView();
+        return;
+    case 63:
+        *returnValue = dynamic_cast<QTreeView *>(target)->rootIsDecorated();
+        return;
+    case 64:
+        dynamic_cast<QTreeView *>(target)->setRootIsDecorated(static_cast<bool>(parameters[0]));
+        return;
+    case 65:
+        *returnValue = new QVBoxLayout();
+        return;
+    case 66:
+        *returnValue = new QWidget();
+        return;
+    case 67:
+        *returnValue = dynamic_cast<QWidget *>(target)->isVisible();
+        return;
+    case 68:
+        *returnValue = dynamic_cast<QWidget *>(target)->layout();
+        return;
+    case 69:
+        dynamic_cast<QWidget *>(target)->setLayout(dynamic_cast<QLayout *>(static_cast<QObject *>(parameters[0])));
+        return;
+    case 70:
+        dynamic_cast<QWidget *>(target)->setVisible(static_cast<bool>(parameters[0]));
+        return;
+    case 71:
         dynamic_cast<QWidget *>(target)->show();
         return;
     default:
