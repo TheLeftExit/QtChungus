@@ -78,7 +78,7 @@ namespace QtChungus.Internal
                 ViewModelPropertyInfo<TViewModel, TRow?>.FromProperty(viewModelPropertySelector)
             ));
         }
-        
+
         /*
         public void BindSelectedIndex(Expression<Func<TViewModel, int>> viewModelPropertySelector)
         {
@@ -93,7 +93,7 @@ namespace QtChungus.Internal
                 viewModelPropertyInfo: _viewModelPropertyInfo,
                 columns: _columns.ToArray()
             ));
-            foreach(var handler in _handlers)
+            foreach (var handler in _handlers)
             {
                 builder.AddSignalHandler(handler);
             }

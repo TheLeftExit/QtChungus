@@ -22,29 +22,29 @@ public unsafe readonly partial struct QLineEdit
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(49, out var result, parameters);
+        default(QObjectStar).Invoke(50, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private string placeholderText()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(50, out var result, parameters);
+        Handle.Invoke(51, out var result, parameters);
         return result.Get<string>();
     }
     private void setPlaceholderText(string value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(51, out var result, parameters);
+        Handle.Invoke(52, out var result, parameters);
     }
     private void setText(string value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(52, out var result, parameters);
+        Handle.Invoke(53, out var result, parameters);
     }
     private string text()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(53, out var result, parameters);
+        Handle.Invoke(54, out var result, parameters);
         return result.Get<string>();
     }
 
@@ -54,29 +54,29 @@ public unsafe readonly partial struct QLineEdit
     private bool isVisible()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(67, out var result, parameters);
+        Handle.Invoke(68, out var result, parameters);
         return result.Get<bool>();
     }
     private QLayout layout()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(68, out var result, parameters);
+        Handle.Invoke(69, out var result, parameters);
         return QLayout.FromHandle(result.Get<QObjectStar>());
     }
     private void setLayout(QLayout value)
     {
         CVariant* parameters = stackalloc CVariant[] { value.Handle };
-        Handle.Invoke(69, out var result, parameters);
+        Handle.Invoke(70, out var result, parameters);
     }
     private void setVisible(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(70, out var result, parameters);
+        Handle.Invoke(71, out var result, parameters);
     }
     private void show()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(71, out var result, parameters);
+        Handle.Invoke(72, out var result, parameters);
     }
 
     // Inherited from QObject

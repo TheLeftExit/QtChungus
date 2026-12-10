@@ -42,10 +42,15 @@ public unsafe readonly partial struct QApplication
         Handle.Invoke(10, out var result, parameters);
         return result.Get<bool>();
     }
+    private void sendPostedEvents(QObjectStar receiver, int event_type)
+    {
+        CVariant* parameters = stackalloc CVariant[] { receiver, event_type };
+        Handle.Invoke(11, out var result, parameters);
+    }
     private void setQuitOnLastWindowClosed(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(11, out var result, parameters);
+        Handle.Invoke(12, out var result, parameters);
     }
 
     // Inherited from QObject
@@ -76,9 +81,20 @@ public unsafe readonly partial struct QApplication
         return @new(argc, argv);
     }
 
-    public QApplication(string[] args) { Handle = Create(args); }
-    public partial QApplication() : this(Array.Empty<string>()) { }
+    public QApplication(string[]? args) { Handle = Create(args ?? Array.Empty<string>()); }
+    public partial QApplication() : this(null) { }
     public void Dispose() => Handle.Dispose();
+
+    // temp for spike
+    public bool QuitOnLastWindowClosed
+    {
+        get => quitOnLastWindowClosed();
+        set => setQuitOnLastWindowClosed(value);
+    }
+
+    public void Exec() => exec();
+    public void Exit(int returnCode) => exit(returnCode);
+    public void SendPostedEvents() => sendPostedEvents(default, 43);
 
     public void Run(Func<Task<int>> mainFunc)
     {

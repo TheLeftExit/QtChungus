@@ -22,19 +22,19 @@ public unsafe readonly partial struct QTreeView
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(62, out var result, parameters);
+        default(QObjectStar).Invoke(63, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private bool rootIsDecorated()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(63, out var result, parameters);
+        Handle.Invoke(64, out var result, parameters);
         return result.Get<bool>();
     }
     private void setRootIsDecorated(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(64, out var result, parameters);
+        Handle.Invoke(65, out var result, parameters);
     }
 
     // Inherited from QAbstractItemView
@@ -79,29 +79,29 @@ public unsafe readonly partial struct QTreeView
     private bool isVisible()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(67, out var result, parameters);
+        Handle.Invoke(68, out var result, parameters);
         return result.Get<bool>();
     }
     private QLayout layout()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(68, out var result, parameters);
+        Handle.Invoke(69, out var result, parameters);
         return QLayout.FromHandle(result.Get<QObjectStar>());
     }
     private void setLayout(QLayout value)
     {
         CVariant* parameters = stackalloc CVariant[] { value.Handle };
-        Handle.Invoke(69, out var result, parameters);
+        Handle.Invoke(70, out var result, parameters);
     }
     private void setVisible(bool value)
     {
         CVariant* parameters = stackalloc CVariant[] { value };
-        Handle.Invoke(70, out var result, parameters);
+        Handle.Invoke(71, out var result, parameters);
     }
     private void show()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(71, out var result, parameters);
+        Handle.Invoke(72, out var result, parameters);
     }
 
     // Inherited from QObject

@@ -8,7 +8,8 @@ public static partial class QTypes
         x.Constructor(IntAmpersand["argc"], CharStarStar["argv"]),
         x.Method(Int, "exec"),
         x.Method(null, "exit", Int["returnCode"]),
-        ..x.Property(Bool, "quitOnLastWindowClosed")
+        ..x.Property(Bool, "quitOnLastWindowClosed"),
+        x.Method(null, "sendPostedEvents", QObjectStar["receiver"], Int["event_type"])
     ]);
 
     public static QObjectType QLayout = new(QObject);

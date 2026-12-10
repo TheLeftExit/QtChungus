@@ -22,58 +22,58 @@ public unsafe readonly partial struct QcAbstractItemModel_Unmanaged
     private static QObjectStar @new(nint handle, nint vmt)
     {
         CVariant* parameters = stackalloc CVariant[] { handle, vmt };
-        default(QObjectStar).Invoke(15, out var result, parameters);
+        default(QObjectStar).Invoke(16, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private void beginInsertRows(CModelIndex parent, int first, int last)
     {
         CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(parent), first, last };
-        Handle.Invoke(16, out var result, parameters);
+        Handle.Invoke(17, out var result, parameters);
     }
     private void beginMoveRows(CModelIndex sourceParent, int sourceFirst, int sourceLast, CModelIndex destinationParent, int destinationRow)
     {
         CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(sourceParent), sourceFirst, sourceLast, CVariant.FromCustomType(destinationParent), destinationRow };
-        Handle.Invoke(17, out var result, parameters);
+        Handle.Invoke(18, out var result, parameters);
     }
     private void beginRemoveRows(CModelIndex parent, int first, int last)
     {
         CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(parent), first, last };
-        Handle.Invoke(18, out var result, parameters);
+        Handle.Invoke(19, out var result, parameters);
     }
     private void beginResetModel()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(19, out var result, parameters);
+        Handle.Invoke(20, out var result, parameters);
     }
     private void dataChanged(CModelIndex topLeft, CModelIndex buttomRight)
     {
         CVariant* parameters = stackalloc CVariant[] { CVariant.FromCustomType(topLeft), CVariant.FromCustomType(buttomRight) };
-        Handle.Invoke(20, out var result, parameters);
+        Handle.Invoke(21, out var result, parameters);
     }
     private void endInsertRows()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(21, out var result, parameters);
+        Handle.Invoke(22, out var result, parameters);
     }
     private void endMoveRows()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(22, out var result, parameters);
+        Handle.Invoke(23, out var result, parameters);
     }
     private void endRemoveRows()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(23, out var result, parameters);
+        Handle.Invoke(24, out var result, parameters);
     }
     private void endResetModel()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(24, out var result, parameters);
+        Handle.Invoke(25, out var result, parameters);
     }
     private nint managedHandle()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        Handle.Invoke(25, out var result, parameters);
+        Handle.Invoke(26, out var result, parameters);
         return result.Get<nint>();
     }
 

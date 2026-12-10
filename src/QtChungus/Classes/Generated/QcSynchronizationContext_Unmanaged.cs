@@ -22,13 +22,13 @@ public unsafe readonly partial struct QcSynchronizationContext_Unmanaged
     private static QObjectStar @new(delegate* unmanaged<nint, nint, void> invoke)
     {
         CVariant* parameters = stackalloc CVariant[] { (nint)invoke };
-        default(QObjectStar).Invoke(29, out var result, parameters);
+        default(QObjectStar).Invoke(30, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private void postCallback(nint callback, nint state)
     {
         CVariant* parameters = stackalloc CVariant[] { callback, state };
-        Handle.Invoke(30, out var result, parameters);
+        Handle.Invoke(31, out var result, parameters);
     }
 
     // Inherited from QObject

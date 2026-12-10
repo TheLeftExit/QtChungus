@@ -22,18 +22,18 @@ public unsafe readonly partial struct QFormLayout
     private static QObjectStar @new()
     {
         CVariant* parameters = stackalloc CVariant[] { };
-        default(QObjectStar).Invoke(31, out var result, parameters);
+        default(QObjectStar).Invoke(32, out var result, parameters);
         return result.Get<QObjectStar>();
     }
     private void addRow(string labelText, QLayout field)
     {
         CVariant* parameters = stackalloc CVariant[] { labelText, field.Handle };
-        Handle.Invoke(32, out var result, parameters);
+        Handle.Invoke(33, out var result, parameters);
     }
     private void addRow(string labelText, QWidget field)
     {
         CVariant* parameters = stackalloc CVariant[] { labelText, field.Handle };
-        Handle.Invoke(33, out var result, parameters);
+        Handle.Invoke(34, out var result, parameters);
     }
 
     // Inherited from QLayout
